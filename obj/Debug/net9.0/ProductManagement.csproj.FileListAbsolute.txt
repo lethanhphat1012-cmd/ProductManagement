@@ -1,0 +1,8 @@
+D:\ProductManagement\obj\Debug\net9.0\rpswa.dswa.cache.json
+D:\ProductManagement\obj\Debug\net9.0\ProductManagement.GeneratedMSBuildEditorConfig.editorconfig
+D:\ProductManagement\obj\Debug\net9.0\ProductManagement.AssemblyInfoInputs.cache
+D:\ProductManagement\obj\Debug\net9.0\ProductManagement.AssemblyInfo.cs
+D:\ProductManagement\obj\Debug\net9.0\ProductManagement.csproj.CoreCompileInputs.cache
+D:\ProductManagement\obj\Debug\net9.0\ProductManagement.MvcApplicationPartsAssemblyInfo.cache
+D:\ProductManagement\obj\Debug\net9.0\ProductManagement.RazorAssemblyInfo.cache
+D:\ProductManagement\obj\Debug\net9.0\ProductManagement.RazorAssemblyInfo.cs
