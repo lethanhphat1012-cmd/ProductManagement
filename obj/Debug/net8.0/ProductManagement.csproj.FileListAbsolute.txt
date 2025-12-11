@@ -252,3 +252,4 @@ D:\ProductManagement\obj\Debug\net8.0\refint\ProductManagement.dll
 D:\ProductManagement\obj\Debug\net8.0\ProductManagement.pdb
 D:\ProductManagement\obj\Debug\net8.0\ProductManagement.genruntimeconfig.cache
 D:\ProductManagement\obj\Debug\net8.0\ref\ProductManagement.dll
+D:\ProductManagement\obj\Debug\net8.0\ProductManagement.sourcelink.json
