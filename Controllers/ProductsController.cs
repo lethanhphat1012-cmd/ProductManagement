@@ -87,5 +87,27 @@ namespace ProductManagement.Controllers
             _repository.Delete(id);
             return RedirectToAction(nameof(Index));
         }
+
+        // GET: Products/Search
+        public IActionResult Search(string keyword)
+        {
+            if (string.IsNullOrEmpty(keyword))
+            {
+                return RedirectToAction(nameof(Index));
+            }
+            
+            var products = _repository.Search(keyword);
+            ViewData["SearchKeyword"] = keyword;
+            return View("Index", products);
+        }
+
+        // GET: Products/PriceRange
+        public IActionResult PriceRange(decimal min, decimal max)
+        {
+            var products = _repository.GetByPriceRange(min, max);
+            ViewData["MinPrice"] = min;
+            ViewData["MaxPrice"] = max;
+            return View("Index", products);
+        }
     }
 }
