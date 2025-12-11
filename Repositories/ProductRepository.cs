@@ -44,5 +44,12 @@ namespace ProductManagement.Repositories
                 _context.SaveChanges();
             }
         }
+        public IEnumerable<Product> Search(string keyword)
+        {
+            return _context.Products
+                .Where(p => p.Name.Contains(keyword) || 
+                        (p.Description != null && p.Description.Contains(keyword)))
+                .ToList();
+        }
     }
 }
