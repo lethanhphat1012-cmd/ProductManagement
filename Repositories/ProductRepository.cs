@@ -51,5 +51,13 @@ namespace ProductManagement.Repositories
                         (p.Description != null && p.Description.Contains(keyword)))
                 .ToList();
         }
+
+        public IEnumerable<Product> GetByPriceRange(decimal min, decimal max)
+        {
+            return _context.Products
+                .Where(p => p.Price >= min && p.Price <= max)
+                .OrderBy(p => p.Price)
+                .ToList();
+        }
     }
 }
