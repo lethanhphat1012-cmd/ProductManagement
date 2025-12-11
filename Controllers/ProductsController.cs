@@ -39,5 +39,33 @@ namespace ProductManagement.Controllers
             return View(product);
         }
 
+        // GET: Products/Edit/5
+        public IActionResult Edit(int id)
+        {
+            var product = _repository.GetById(id);
+            if (product == null)
+            {
+                return NotFound();
+            }
+            return View(product);
+        }
+
+        // POST: Products/Edit/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Edit(int id, Product product)
+        {
+            if (id != product.Id)
+            {
+                return NotFound();
+            }
+
+            if (ModelState.IsValid)
+            {
+                _repository.Update(product);
+                return RedirectToAction(nameof(Index));
+            }
+            return View(product);
+        }
     }
 }
