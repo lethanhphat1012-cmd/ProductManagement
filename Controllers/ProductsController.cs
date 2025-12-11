@@ -25,5 +25,19 @@ namespace ProductManagement.Controllers
         {
             return View();
         }
+
+        // POST: Products/Create
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Create(Product product)
+        {
+            if (ModelState.IsValid)
+            {
+                _repository.Add(product);
+                return RedirectToAction(nameof(Index));
+            }
+            return View(product);
+        }
+
     }
 }
