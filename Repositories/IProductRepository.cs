@@ -9,5 +9,6 @@ namespace ProductManagement.Repositories
         void Add(Product product);
         void Update(Product product);
         void Delete(int id);
+         IEnumerable<Product> Search(string keyword); 
     }
 }
