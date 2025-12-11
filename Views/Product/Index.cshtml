@@ -5,9 +5,49 @@
 }
 
 <h2>@ViewData["Title"]</h2>
-
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <form asp-action="Search" method="get" class="form-inline">
+                <div class="input-group">
+                    <input type="text" name="keyword" class="form-control" 
+                        placeholder="Tìm kiếm sản phẩm..." 
+                        value="@ViewData["SearchKeyword"]" />
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-outline-primary">
+                            <i class="fas fa-search"></i> Tìm kiếm
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        
+        <div class="col-md-6">
+            <form asp-action="PriceRange" method="get" class="form-inline">
+                <div class="input-group">
+                    <input type="number" name="min" class="form-control" 
+                        placeholder="Giá từ" />
+                    <input type="number" name="max" class="form-control" 
+                        placeholder="Giá đến" />
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-outline-secondary">
+                            Lọc theo giá
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
 <p>
-    <a asp-action="Create" class="btn btn-primary">Thêm sản phẩm mới</a>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Thêm sản phẩm mới
+    </a>
+    
+    @if (ViewData["SearchKeyword"] != null)
+    {
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="fas fa-times"></i> Xóa bộ lọc
+        </a>
+    }
 </p>
 
 <table class="table table-striped">
